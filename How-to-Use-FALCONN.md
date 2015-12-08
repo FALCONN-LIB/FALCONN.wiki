@@ -1,6 +1,6 @@
 # How to Use FALCONN
 
-As of now, FALCONN supports static datasets. We plan to add the support for dynamic datasets shortly. Also, beware that as of now, FALCONN is not thread-safe. But it sure will! Eventually...
+As of now, FALCONN supports static datasets. We plan to add the support for dynamic datasets shortly. Also, beware that as of now, FALCONN is not thread-safe. But it sure will be! Eventually...
 
 ## Installation and Usage
 
