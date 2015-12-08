@@ -33,6 +33,8 @@ equal cells. Intuitively, this approach gives a locality-sensitive hash function
 always be on the same side of a hyperplane, while pairs of points that are far apart tend to be separated by the random
 hyperplane (in the most extreme case of points that are opposite, any hyperplane will separate the points).
 
+## Using LSH for Similarity Search
+
 Let us now show how to use LSH for similarity search. A naive idea would be to
 sample a partition, create a bucket for every cell, and group the data points
 into these buckets. Given a query, we would then try all the data points that
