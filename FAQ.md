@@ -4,4 +4,4 @@
 - **Q:** My favorite paper about the nearest neighbor search claims that LSH requires lots of memory and is thus impractical. Is that true?
 - **A:** Yes and no. As defined originally, LSH indeed can require lots of memory and for large datasets that may be infeasible. However, in 2007, researchers [came up](http://www.cs.princeton.edu/cass/papers/mplsh_vldb07.pdf) with a simple and incredibly efficient way to reduce the space used by the LSH-based data structure, called _multiprobe LSH_. FALCONN supports multiprobe LSH and works very well with the whole data structure being as small as the dataset itself or even smaller.
 - **Q:** FALCONN provides LSH for cosine similarity. How come you claim it can be used for the general Euclidean distance?
-- **A:** 
+- **A:** LSH for cosine similarity is good enough, if your dataset is reasonable. What it means formally is that there is a correlation between an angle and the corresponding Euclidean distance. In this case, you can partition the dataset using LSH for cosine similarity, and then use the genuine Euclidean distance to find the K-nearest neighbors among the candidates. FALCONN provides mechanisms for that.
