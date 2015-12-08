@@ -39,12 +39,6 @@ The reason why the above simple version is impractical is that truly random
 rotations are expensive: computing Sv given v takes time O(d<sup>2</sup>). To
 deal with this issue, we use _pseudo-random_ rotations instead. The underlying
 primitive here is the
-[Fast Hadamard Transform](https://github.com/)
-
-The reason why the above simple version is impractical is that truly random
-rotations are expensive: computing Sv given v takes time O(d<sup>2</sup>). To
-deal with this issue, we use _pseudo-random_ rotations instead. The underlying
-primitive here is the
 [Fast Hadamard Transform](https://github.com/FALCONN-LIB/FFHT). Unlike truly
 random rotations, we might need _more than one_ pseudo-random rotation to get
 enough randomness. This brings the evaluation time down to O(d log d).
