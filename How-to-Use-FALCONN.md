@@ -9,7 +9,7 @@ to the folders searched for the header files (`-I` switch for `gcc`).
 
 FALCONN uses [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) as a dependency.
 Eigen is header-only as well, so you just need to make your compiler search in `external/eigen`
-for the header files.
+for the header files (again, for `gcc` one should use the `-I` switch).
 
 FALCONN (along with Eigen) uses vectorization to speed up the operations with vectors. You need to instruct
 your compiler to take the full advantage of your CPU. For instance, if you use `gcc`, add the `-march=native`
@@ -45,8 +45,8 @@ cross-polytope hash family.
   - `distance_function` is the distance function used for selecting the near neighbors among
   the filtered points, currently it can only be `DistanceFunction::NegativeInnerProduct`,
   which for vectors on the sphere is equivalent to the angle
-  - `k` is the number of hash functions per hash table (see [LSH 101](lsh.md) on how to choose it)
-  - `l` is the number of hash table (see [LSH 101](lsh.md) on how to choose it)
+  - `k` is the number of hash functions per hash table (see [[LSH Primer]] on how to choose it)
+  - `l` is the number of hash table (see [[LSH Primer]] on how to choose it)
 - (Required) parameters specific to the cross-polytope hash:
   - `last_cp_dimension` is the dimension of the last of the `k` cross-polytopes. This field
   is there to enable better granularity. `last_cp_dimension` must be between `1` and the smallest
@@ -57,7 +57,7 @@ cross-polytope hash family.
   the function sets `k` and `last_cp_dimension` automatically such that the number of buckets
   is equal to `2^number_hash_bits`; we recommend using this subroutine
   - `num_rotations` is the number of pseudo-random rotations (see
-  [Hyperplane and Cross-polytope](hyper_cp.md)
+  [[LSH Families]]
   for details); for dense enough data, set it to 1, for sparse data set it to 2
 - (Optional) parameters:
   - `seed` is the randomness seed
@@ -71,7 +71,7 @@ cross-polytope hash family.
 ### Using the Table
 
 The first important thing to do after setting up a table is to set the number of probes
-which one makes during the query (see [LSH 101](lsh.md) for the discussion). This
+which one makes during the query (see [[LSH Primer]] for the discussion). This
 can be done using a member function `set_num_probes`. By default, we query one bucket
 per hash table, which is often suboptimal. Note that `set_num_probes` sets the number
 of probes we make for _all_ the hash tables together.
