@@ -1,6 +1,7 @@
 # Documentation
 
 [FALCONN](http://falconn-lib.org) is a C++ library for similarity search over high-dimensional data. This page contains links to several documentation files:
+* For starters, see [[FAQ]]
 * FALCONN is based on [Locality-Sensitive Hashing (LSH)](https://en.wikipedia.org/wiki/Locality-sensitive_hashing), see the [[LSH Primer]] for an introduction to LSH
 * FALCONN uses two LSH families: hyperplane LSH and cross-polytope LSH, see the [[brief description|LSH Families]] of these hashing families
 * Look at the [example](https://github.com/ludwigschmidt/falconn/tree/master/examples/glove) how to use FALCONN to perform similarity search over the [GloVe](http://nlp.stanford.edu/projects/glove/) datasets
