@@ -16,7 +16,7 @@ your compiler to take the full advantage of your CPU. For instance, if you use `
 flag. For some versions of `clang` for OS X, this does not work as intended, so you might need to use
 `-march=corei7-avx` instead.
 
-For more details, see the [example](https://github.com/ludwigschmidt/falconn/tree/master/examples/glove) we provide.
+For more details, see the [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide.
 
 ## The Main Class
 
@@ -59,7 +59,7 @@ cross-polytope hash family.
   `compute_number_of_hash_functions` that does the following. It takes `number_of_hash_bits`
   and the partially set construction parameters (in particular, `dimension` and `lsh_family` must be set),
   the function sets `k` and `last_cp_dimension` automatically such that the number of buckets
-  is equal to 2<sup>`number_hash_bits`</sup>; we recommend using this subroutine (for more details, see the [example](https://github.com/ludwigschmidt/falconn/tree/master/examples/glove) we provide).
+  is equal to 2<sup>`number_hash_bits`</sup>; we recommend using this subroutine (for more details, see the [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide).
 
   - `num_rotations` is the number of pseudo-random rotations (see
   [[LSH Families]]
@@ -79,7 +79,7 @@ The first important thing to do after setting up a table is to set the number of
 which one makes during the query (see [[LSH Primer]] for the discussion). This
 can be done using a member function `set_num_probes`. By default, we query one bucket
 per hash table, which is often suboptimal. Note that `set_num_probes` sets the number
-of probes we make for _all_ the hash tables together. The [example](https://github.com/ludwigschmidt/falconn/tree/master/examples/glove) we provide shows how to set the number of probes automatically.
+of probes we make for _all_ the hash tables together. The [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide shows how to set the number of probes automatically.
 
 
 Finally, we are ready to answer queries. On a very high level, LSH table answers queries as follows.
