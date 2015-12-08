@@ -29,7 +29,7 @@ It should be constructed using a function `construct_table`.
 
 The function `construct_table` has one _required_ template parameter `PointType`, which is a type that
 stores a single point. It can be equal to one of the following: `DenseVector<float>`, `DenseVector<double>`,
-`SparseVector<float>`, `SparseVector<double>`. `DenseVector` is simply a typedef for the Eigen's vector, which is very intuitive to work with (see [Eigen's documention](http://eigen.tuxfamily.org/dox/group__QuickRefPage.html) for a brief introduction). At the same time, `SparseVector` is a typedef for `std::vector` of pairs, where the first component is the index of a coordinate, and the second component is the value (TODO: check if it must be sorted by the index).
+`SparseVector<float>`, `SparseVector<double>`. `DenseVector` is simply a typedef for the Eigen's vector, which is very intuitive to work with (see [Eigen's documention](http://eigen.tuxfamily.org/dox/group__QuickRefPage.html) for a brief introduction). At the same time, `SparseVector` is a typedef for `std::vector` of pairs, where the first component is the index of a coordinate, and the second component is the value (**elements must be sorted by the first component**).
 
 One needs to pass two things to `construct_table`:
 
