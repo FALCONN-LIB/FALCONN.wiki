@@ -16,6 +16,8 @@ your compiler to take the full advantage of your CPU. For instance, if you use `
 flag. For some versions of `clang` for OS X, this does not work as intended, so you might need to use
 `-march=corei7-avx` instead.
 
+For more details, see the [example](https://github.com/ludwigschmidt/falconn/tree/master/examples/glove) we provide.
+
 ## The Main Class
 
 To use FALCONN, one should include the main header file `lsh_nn_table.h` and use the namespace `falconn`
