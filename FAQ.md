@@ -9,5 +9,3 @@
 - **A:** First, there are quite a few datasets for which the above is not the case. Second, if this is nevertheless the case, and there is no hidden low-dimensional structure, your best bet would be to do the (optimized) linear scan, since it is believed that such instances are hard for the Nearest Neighbor Search in general, not only for the LSH-based methods.
 - **Q:** What's the advantage of FALCONN over my favorite data-dependent method for the nearest neighbor search?
 - **A:** TBD
-- **Q:** How are FALCONN and [LSHKIT](http://lshkit.sourceforge.net/) related?
-- **A:** TBD
