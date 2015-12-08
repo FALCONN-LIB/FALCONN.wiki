@@ -78,7 +78,8 @@ The first important thing to do after setting up a table is to set the number of
 which one makes during the query (see [[LSH Primer]] for the discussion). This
 can be done using a member function `set_num_probes`. By default, we query one bucket
 per hash table, which is often suboptimal. Note that `set_num_probes` sets the number
-of probes we make for _all_ the hash tables together.
+of probes we make for _all_ the hash tables together. The [example](https://github.com/ludwigschmidt/falconn/tree/master/examples/glove) we provide shows how to set the number of probes automatically.
+
 
 Finally, we are ready to answer queries. On a very high level, LSH table answers queries as follows.
 First, it retrieves a list of candidate data points using the multiprobe LSH procedure, then it scans
