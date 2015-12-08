@@ -44,8 +44,8 @@ need to test roughly half of the data points when answering a single query!
 A better idea is to use many partitions at once. Instead of sampling one
 partition, we sample K of them. Now buckets correspond to size-K tuples of
 cells in the corresponding partitions. For instance, for the case of Hyperplane
-LSH we have 2^K buckets, which means that, for a given query, we might hope to
-enumerate a 1/2^K fraction of the data points (caveat: this is a bit of an
+LSH we have 2<sup>K</sup> buckets, which means that, for a given query, we might hope to
+enumerate a 1/2<sup>K</sup> fraction of the data points (caveat: this is a bit of an
 oversimplification, and the reality is slightly more complicated). So, choosing
 K wisely, we achieve a good query time.
 
