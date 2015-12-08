@@ -49,6 +49,6 @@ cross-polytope LSH, which speeds-up the hash computation. The smaller d' is,
 the faster hashing becomes, but at a cost of worsening the quality.
 
 Finally, instead of inscribing a fully-dimensional cross-polytope we can
-inscribe a d''-dimensional cross-polytope with 2d'' vertices. This allows for
-better granularity. For instance, when d'' = 1, this simply becomes the
+inscribe a d'-dimensional cross-polytope with 2d' vertices. This allows for
+better granularity. For instance, when d' = 1, this simply becomes the
 Hyperplane LSH family.
