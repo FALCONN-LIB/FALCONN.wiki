@@ -9,5 +9,5 @@
 - **A:** TBD
 - **Q:** How are FALCONN and [LSHKIT](http://lshkit.sourceforge.net/) related?
 - **A:** TBD
-- **Q:** There is a word on the street that in all the interesting high-dimensional datasets all the pairwise distances are well-concentrated around the same value, which renders LSH useless. Is that true?
-- **A:** (To our surprise, this is quite a common question!) First, there are quite a few interesting datasets, for which the above is not the case. Second, if this is nevertheless the case, and there is no hidden low-dimensional structure, your best bet would be to do the (optimized) linear scan, since we believe that such instances are hard for the Nearest Neighbor Search in general, not only for the LSH-based methods.
+- **Q:** There is a word on the street that in most of the interesting high-dimensional datasets all the pairwise distances are well-concentrated around the same value, which renders LSH useless. Is that true?
+- **A:** (To our surprise, this is quite a common question!) First, there are quite a few datasets for which the above is not the case. Second, if this is nevertheless the case, and there is no hidden low-dimensional structure, your best bet would be to do the (optimized) linear scan, since we believe that such instances are hard for the Nearest Neighbor Search in general, not only for the LSH-based methods.
