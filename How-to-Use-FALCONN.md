@@ -59,7 +59,7 @@ cross-polytope hash family.
   `compute_number_of_hash_functions` that does the following. It takes `number_of_hash_bits`
   and the partially set construction parameters (in particular, `dimension` and `lsh_family` must be set),
   the function sets `k` and `last_cp_dimension` automatically such that the number of buckets
-  is equal to `2^number_hash_bits`; we recommend using this subroutine
+  is equal to `2<sup>number_hash_bits</sup>`; we recommend using this subroutine
   - `num_rotations` is the number of pseudo-random rotations (see
   [[LSH Families]]
   for details); for dense enough data, set it to 1, for sparse data set it to 2
