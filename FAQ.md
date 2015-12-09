@@ -1,4 +1,10 @@
 # Frequently Asked Questions
+
+If your question is not answered here, just send us an email to falconn.lib@gmail.com.
+We'd be happy to help!
+
+---
+
 **Q:** You say that FALCONN uses LSH. What is LSH?
 
 **A:** LSH stands for Locality-Sensitive Hashing, which is a way to partition a metric space into nicely shaped cells. We have written a [[short introduction to LSH|LSH-Primer]], which also contains pointers to further literature.
