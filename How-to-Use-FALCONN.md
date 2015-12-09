@@ -38,8 +38,9 @@ cross-polytope hash family.
   - `dimension` is the dimension of the dataset
   - `lsh_family` can either be `LSHFamily::Hyperplane` or `LSHFamily::Crosspolytope`
   - `distance_function` is the distance function used for selecting the near neighbors among
-  the filtered points, currently it can only be `DistanceFunction::NegativeInnerProduct`,
-  which for vectors on the sphere is equivalent to the angle
+  the filtered points, currently it can be either `DistanceFunction::NegativeInnerProduct`,
+  which is equal to the negated dot product, or `DistanceFunction::EuclideanSquared`,
+  which is the squared Euclidean distance
   - `k` is the number of hash functions per hash table (see [[LSH Primer]] on how to choose it)
   - `l` is the number of hash table (see [[LSH Primer]] on how to choose it)
 - (Required) parameters specific to the cross-polytope hash:
