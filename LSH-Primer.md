@@ -35,13 +35,15 @@ hyperplane (in the most extreme case of points that are opposite, any hyperplane
 
 ## Using LSH for Similarity Search
 
-Let us now show how to use LSH for similarity search. A naive idea would be to
+We now show how to use LSH for similarity search. A first idea would be to
 sample a partition, create a bucket for every cell, and group the data points
-into these buckets. Given a query, we would then try all the data points that
-are in the same bucket as the query point. This procedure can be implemented
-efficiently using a hash table. But the example of hyperplane hash function outlined above shows that
-this may not always be good enough. Indeed, with a single hyperplane we only have two cells, so, we would
-need to test roughly half of the data points when answering a single query!
+into these buckets. This procedure can be implemented
+efficiently using a "standard" (i.e., not locality sensitive) hash table. Given a query, we would then treat all the data points that
+are in the same bucket as the query point as potential nearest neighbors and compute
+the distance between each of these points and the query.
+But the example of hyperplane hash function outlined above shows that
+this may not always be good enough. Indeed, with a single hyperplane we only have two cells.
+As a result, we would need to test roughly half of the data points when answering a single query!
 
 A better idea is to use many partitions at once. Instead of sampling one
 partition, we sample K of them. Now buckets correspond to size-K tuples of
