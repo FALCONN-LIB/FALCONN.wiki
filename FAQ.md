@@ -12,7 +12,7 @@ We'd be happy to help!
 ---
 **Q:** I read that LSH requires a lot of memory and is thus impractical. Is that true?
 
-**A:** Yes and no. As defined originally, "vanilla" LSH can indeed sometimes require a lot of memory, and for large datasets this can become a problem. However, researchers [have come up](http://www.cs.princeton.edu/cass/papers/mplsh_vldb07.pdf) with _multiprobe LSH_, which is a simple and incredibly efficient way to reduce the space used by LSH-based data structures. FALCONN supports multiprobe LSH and works very well in the regime where the entire LSH data structure is about as large or even smaller than the dataset itself. For instance, if you have data set of size 4GB and your machine has 8GB of RAM, FALCONN should not run into memory issues.
+**A:** Yes and no. As defined originally, "vanilla" LSH can indeed sometimes require a lot of memory, and for large datasets this can become a problem. However, researchers [have come up](http://www.cs.princeton.edu/cass/papers/mplsh_vldb07.pdf) with _multiprobe LSH_, which is a simple and efficient way to reduce the space used by LSH-based data structures. FALCONN supports multiprobe LSH and works very well in the regime where the entire LSH data structure is about as large or even smaller than the dataset itself. For instance, if you have data set of size 4GB and your machine has 8GB of RAM, FALCONN should not run into memory issues.
 
 ---
 
@@ -24,7 +24,7 @@ We'd be happy to help!
 
 **Q:** I have heard that pairwise distances in high-dimensional datasets tend to have the same value, which renders LSH useless. Is that true?
 
-**A:** First, there are quite a few datasets for which the above is not the case. Second, if this is nevertheless the case, and there is no hidden low-dimensional structure, your best bet would be to do the (optimized) linear scan, since it is believed that such instances are hard for the Nearest Neighbor Search in general, not only for the LSH-based methods.
+**A:** The above statement has been formally proven for _random_ data sets. Most applications involve data sets that are not random but instead posses some structure. As a result there are many "real" datasets to which this statement does not apply. Second, if this is nevertheless the case and your data is essentially random, your best bet would likely be to use the (optimized) linear scan. It is conjectured that such instances are hard for the Nearest Neighbor Search in general (not only for the LSH-based methods), i.e., that they require linear time to answer queries.
 
 ---
 
