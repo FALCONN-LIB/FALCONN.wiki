@@ -1,21 +1,25 @@
 # How to Use FALCONN
 
-As of now, FALCONN supports static datasets. We plan to add the support for dynamic datasets shortly. Also, beware that as of now, FALCONN is not thread-safe. But it sure will be! Eventually...
+As of now, FALCONN supports static datasets. We plan to add the support for dynamic datasets shortly. Also, beware that as of now, FALCONN is not thread-safe. We are planning to release a multi-threaded version next.
 
 ## The Main Class
 
-To use FALCONN, one should include the main header file `lsh_nn_table.h` and use the namespace `falconn`
+To use FALCONN, include the main header file `falconn/lsh_nn_table.h` and use the namespace `falconn`
 provided there.
-The main wrapper class one should use is `LSHNearestNeighborTable`.
-It should be constructed using a function `construct_table`.
+The main wrapper class encapsulating an LSH data structure is `LSHNearestNeighborTable`.
+It should be constructed using the function `construct_table`.
 
 ### Constructing a Table
 
 The function `construct_table` has one _required_ template parameter `PointType`, which is a type that
-stores a single point. It can be equal to one of the following: `DenseVector<float>`, `DenseVector<double>`,
-`SparseVector<float>`, `SparseVector<double>`. `DenseVector` is simply a typedef for the Eigen's vector, which is very intuitive to work with (see [Eigen's documention](http://eigen.tuxfamily.org/dox/group__QuickRefPage.html) for a brief introduction). At the same time, `SparseVector` is a typedef for `std::vector` of pairs, where the first component is the index of a coordinate, and the second component is the value **(elements must be sorted by the first component)**.
+stores a single point. It can be equal to one of the following:
+-`DenseVector<float>`
+-`DenseVector<double>`
+-`SparseVector<float>`
+-`SparseVector<double>`
+`DenseVector` is simply a typedef for the dynamically-sized vector class defined by Eigen's, which offers convenient vector operations  (see [Eigen's documention](http://eigen.tuxfamily.org/dox/group__QuickRefPage.html) for a brief introduction). At the same time, `SparseVector` is a typedef for a `std::vector` of pairs, where the first component is the index of a coordinate, and the second component is the value **(elements must be sorted by the first component)**.
 
-One needs to pass two things to `construct_table`:
+The function `construct_table` has two parameters:
 
 - A dataset `points` whose type is `std::vector<PointType>`
 - LSH construction parameters `params`, who type is `LSHConstructionParameters`.
