@@ -10,4 +10,4 @@
 * vectorized linear scan (perfect precision), query time 194 ms
 * FALCONN (CP), 10 tables, preprocessing time 70.7 s, query time 29.7 ms
 * FALCONN (CP), 70 tables, preprocessing time 495 s, query time 18.0 ms
-* FLANN, Auto tune, build_weight 1000000, preprocessing time ???, query time ???
+* FLANN, auto tune, build_weight 1000000, preprocessing time ???, query time ???
