@@ -45,6 +45,7 @@ But the example of hyperplane hash function outlined above shows that
 this may not always be good enough. Indeed, with a single hyperplane we only have two cells.
 As a result, we would need to test roughly half of the data points when answering a single query!
 
+### Multiple hash functions and tables
 A better idea is to use many partitions (hash functions) at once. Instead of sampling one
 partition, we sample K independent partitions. Now, buckets correspond to size-K tuples of
 cells in the corresponding partitions. For instance, for the case of Hyperplane
@@ -70,18 +71,27 @@ While this might sound discouraging, there is a sweet spot between these extreme
 It is usually possible to choose K and L such that we get a significant speed-up compared to
 a linear scan over the entire data set.
 
-That said, as it turns out, in most of the practical scenarios, to get good
-query time, we need the number of tables L to be pretty large: somewhere
-between 100 and 1000. This makes the space consumption prohibitive. Luckily,
-there is a way to reduce the number of tables. The idea is to query more than
+### Multiprobe LSH
+However, it turns out that we need the number of tables L to be pretty large in order
+to get good query times in many practical scenarios: often, we need L somewhere
+between 100 and 1000. This makes the space consumption prohibitive if we are working with large data sets.
+Luckily, there is a way to reduce the number of tables significantly. The idea is to query more than
 one bucket in each table. For a parameter T, for each of the L tables, we try T
-buckets that are _most likely_ to contain the nearest neighbor. So, by
-increasing T, we can decrease L and vice versa.
+buckets that are _most likely_ to contain the nearest neighbor. So by
+increasing T, we have a higher probability of finding the nearest neighbor in a given table, which allows us to
+decrease L.
 
-All in all, we have three parameters: the number of partitions per hash table K,
-the number of hash tables L, and the number of probes per hash table T. One
-usually first chooses L according to the memory budget. Then, one gets a
-trade-off between K and T: the larger K is, the more probes we need to achieve a
-given probability of success, and vice versa. The best way to choose K and T is
-often to try several values of K and for each K find T that gives the desired
-accuracy on a set of sample queries using binary search.
+All in all, we have three parameters:
+- K, the number of hash functions (space partitions) per hash table.
+- L, the number of hash tables (each of which has K hash functions).
+- T, the number of probes per hash table.
+
+Usually, it is a good idea to choose L first based on the available memory.
+Then, we have a trade-off between K and T: the larger K is, the more probes we need to achieve a
+given probability of success, and vice versa. The best way to choose K and T is usually the following
+parameter search:
+Try increasing values of K, and for each value of K, find the right number of probes T so that we get the desired
+accuracy on a set of sample queries.
+Varying the parameter T does not require rebuilding the hash table (as opposed to K and L).
+Moreover, we can search over T using a binary search.
+Usually, this means that we can find the optimal parameter setting fairly quickly.
