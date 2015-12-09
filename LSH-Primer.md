@@ -36,7 +36,7 @@ hyperplane (in the most extreme case of points that are opposite, any hyperplane
 ## Using LSH for Similarity Search
 
 We now show how to use LSH for similarity search. A first idea would be to
-sample a partition, create a bucket for every cell, and group the data points
+sample a partition (equivalently, sample a locality-sensitive hash function), create a bucket for every cell, and group the data points
 into these buckets. This procedure can be implemented
 efficiently using a "standard" (i.e., not locality sensitive) hash table. Given a query, we would then treat all the data points that
 are in the same bucket as the query point as potential nearest neighbors and compute
@@ -45,27 +45,30 @@ But the example of hyperplane hash function outlined above shows that
 this may not always be good enough. Indeed, with a single hyperplane we only have two cells.
 As a result, we would need to test roughly half of the data points when answering a single query!
 
-A better idea is to use many partitions at once. Instead of sampling one
-partition, we sample K of them. Now buckets correspond to size-K tuples of
+A better idea is to use many partitions (hash functions) at once. Instead of sampling one
+partition, we sample K independent partitions. Now, buckets correspond to size-K tuples of
 cells in the corresponding partitions. For instance, for the case of Hyperplane
-LSH we have 2<sup>K</sup> buckets, which means that, for a given query, we might hope to
-enumerate a 1/2<sup>K</sup> fraction of the data points (caveat: this is a bit of an
-oversimplification, and the reality is slightly more complicated). So, choosing
+LSH we have 2<sup>K</sup> buckets.
+So for a given query, we might hope to
+enumerate only a 1/2<sup>K</sup> fraction of the data points (caveat: this is a bit of an
+oversimplification, and the reality is slightly more complicated). By choosing
 K wisely, we achieve a good query time.
 
 Are we done? Not quite. The reason is that we forgot to look at the probability
 of success (finding the nearest neighbor). If we choose K to be large enough,
 the probability of the query and the corresponding nearest neighbor falling
-into the same bucket will be tiny. To cope with it, we repeat the whole
-process several (say, L) times. Now, instead of having a single hash table,
-we have L of them. And, given a query, we try all the data points in each of
-the L buckets. The overall number of partitions we sample is KL.
+into the same bucket will be tiny (remember that each hash function has a certain probability of mapping points to different cells, even if the points are close). To cope with this challenge, we repeat the whole
+process several times. Now, instead of having a single hash table,
+we have L independent hash tables. Given a query, we now perform L independent hash table lookups and get a set of L candidate buckets (one per table). We then use all data points in the L buckets as candidates and compute the distances between the query and each of these points.
+In total, this construction samples K * L partitions (hash functions).
 
 How should one choose K and L? If K is too small, we have too many data points
-per bucket, and the query time is high. If, on the other hand, K is too large,
-we need L to be large to get a good probability of success. This leads to high
-space consumption and slow queries. But, between these extremes, there is a
-sweet spot!
+per bucket, and the query time is high. On the other hand, if K is too large,
+we need L to be large so that we still get a good probability of success. But a large value of L leads to high
+space consumption (many tables) and slow queries (many hash functions to compute).
+While this might sound discouraging, there is a sweet spot between these extremes!
+It is usually possible to choose K and L such that we get a significant speed-up compared to
+a linear scan over the entire data set.
 
 That said, as it turns out, in most of the practical scenarios, to get good
 query time, we need the number of tables L to be pretty large: somewhere
