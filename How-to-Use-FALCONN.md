@@ -32,7 +32,7 @@ The function `construct_table` returns a `unique_ptr` to the actual LSH table.
 ### Construction Parameters
 
 A structure `LSHConstructionParameters` has quite a few fields. Some of them are necessary only for the
-cross-polytope hash family.
+cross-polytope hash family. A good start would be to use the function `tune_parameters` that sets parameters reasonably well, and then tweak the parameters it provides.
 
 - Parameters that are *always* required:
   - `dimension` is the dimension of the dataset
