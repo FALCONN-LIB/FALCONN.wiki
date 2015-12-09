@@ -13,10 +13,11 @@ It should be constructed using the function `construct_table`.
 
 The function `construct_table` has one _required_ template parameter `PointType`, which is a type that
 stores a single point. It can be equal to one of the following:
--`DenseVector<float>`
--`DenseVector<double>`
--`SparseVector<float>`
--`SparseVector<double>`
+- `DenseVector<float>`
+- `DenseVector<double>`
+- `SparseVector<float>`
+- `SparseVector<double>`
+
 `DenseVector` is simply a typedef for the dynamically-sized vector class defined by Eigen's, which offers convenient vector operations  (see [Eigen's documention](http://eigen.tuxfamily.org/dox/group__QuickRefPage.html) for a brief introduction). At the same time, `SparseVector` is a typedef for a `std::vector` of pairs, where the first component is the index of a coordinate, and the second component is the value **(elements must be sorted by the first component)**.
 
 The function `construct_table` has two parameters:
