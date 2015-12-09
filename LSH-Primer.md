@@ -71,7 +71,7 @@ While this might sound discouraging, there is a sweet spot between these extreme
 It is usually possible to choose K and L such that we get a significant speed-up compared to
 a linear scan over the entire data set.
 
-### Multiprobe LSH
+## Multiprobe LSH
 However, it turns out that we need the number of tables L to be pretty large in order
 to get good query times in many practical scenarios: often, we need L somewhere
 between 100 and 1000. This makes the space consumption prohibitive if we are working with large data sets.
@@ -80,6 +80,8 @@ one bucket in each table. For a parameter T, for each of the L tables, we try T
 buckets that are _most likely_ to contain the nearest neighbor. So by
 increasing T, we have a higher probability of finding the nearest neighbor in a given table, which allows us to
 decrease L.
+
+## Choosing parameters
 
 All in all, we have three parameters:
 - K, the number of hash functions (space partitions) per hash table.
