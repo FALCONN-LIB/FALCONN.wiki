@@ -4,7 +4,7 @@
 * Machine: (one core of) Intel Core i5-2500, 8Gb 1333 MHz DDR3 RAM
 * Instance: glove.840B.300d (2.2M points, 300 dimensions)
 * Distance: cosine
-* Precision: 0.9
+* Precision: 0.9 for 1-NN
 
 ## Results
 * vectorized linear scan (perfect precision), query time 194 ms
