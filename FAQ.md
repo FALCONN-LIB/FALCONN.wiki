@@ -28,12 +28,6 @@ We'd be happy to help!
 
 ---
 
-**Q:** What's the advantage of FALCONN over my favorite data-dependent method for the nearest neighbor search?
-
-**A:** TBD
-
----
-
 **Q:** Will FALCONN work well on my data?
 
 **A:** That depends on the dataset. One property that enables fast nearest neighbor search is that a typical distance to a nearest neighbor is way smaller than a typical distance between two data points. If you have trouble getting FALCONN to work well, send us an email.
