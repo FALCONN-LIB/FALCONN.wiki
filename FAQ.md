@@ -35,14 +35,17 @@ We'd be happy to help!
 ---
 
 **Q:** Will FALCONN work well on my data?
+
 **A:** That depends on the dataset. One property that enables fast nearest neighbor search is that a typical distance to a nearest neighbor is way smaller than a typical distance between two data points. If you have trouble getting FALCONN to work well, send us an email.
 
 ---
 
 **Q:** How should I set the parameters?
-**A:** See the corresponding section in the [[LSH Primer]]. We also provide a function `set_up_parameters` that sets the parameters meaningfully for nice enough datasets.
+
+**A:** See the corresponding section in the [[LSH Primer]]. We also provide a function `set_up_parameters` that sets the parameters meaningfully for nice enough datasets (see [[How to use FALCONN]] for details).
 
 ---
 
 **Q:** How long does it take to set up a FALCONN data structure?
+
 **A:** Usually, building the data structure is very fast and almost always it's way faster than what it takes for other similarity search software. Eventually, we plan to publish more detailed benchmarks, but let's just say that for several million points in several hundred dimensions the set-up time is around several minutes.
