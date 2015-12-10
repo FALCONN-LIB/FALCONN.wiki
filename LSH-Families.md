@@ -7,22 +7,22 @@ when setting up the table is somewhat faster.
 On the other hand, cross-polytope LSH offers better query times and can be 4 - 10x faster than hyperplane LSH
 on medium to large data sets. 
 
-Let us point out that, in practice, both Hyperplane and Cross-polytope LSH can
-be useful to handle the Euclidean distance in the whole R<sup>d</sup>, despite
-being designed for cosine similarity.
+Formally, hyperplane and cross-polytope LSH have theoretical guarantees for the
+cosine similarity (angular distance). In practice, both hyperplane and cross-polytope LSH are
+often still useful for the Euclidean distance (in all of R<sup>d</sup>) or a maximum inner product search,
+despite being designed for cosine similarity.
 
-Note that Cosine similarity corresponds to the Euclidean distance on
-a sphere. So, to design an LSH family for Cosine similarity, we need to
-build a good random space partition of a unit sphere in a d-dimensional
-Euclidean space R<sup>d</sup> centered in the origin.
+At their core, both hyperplane LSH and cross-polytope LSH are randomized space partitions of a
+d-dimensional unit sphere centered at the origin. The two hash families differ in how granular
+these partitions are.
 
 ## Hyperplane LSH
 
-The Hyperplane LSH is very simple. To partition a sphere, we sample a _random
-hyperplane_ through the center of the sphere and cut the sphere across it in two
-equal parts. An alternative way of thinking about it is as follows: we sample
-a random d-dimensional vector r whose coordinates are i.i.d. standard Gaussians,
-and, to hash a point v, we compute the sign of the dot product &lt;r, v&gt;.
+Hyperplane LSH is fairly simple: to partition a sphere, we sample a _random
+hyperplane_ through the center of the sphere and cut the sphere across it in order to get two parts of equal size.
+An alternative way of thinking about it is as follows: we sample
+a random d-dimensional vector r whose coordinates are i.i.d. standard Gaussians.
+To hash a point v, we then compute the sign of the dot product &lt;r, v&gt;.
 
 For two points with angle &alpha; between then, the probability of collision is
 exactly equal to 1 - &alpha;/&pi;.
