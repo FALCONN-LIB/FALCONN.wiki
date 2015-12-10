@@ -62,18 +62,19 @@ The following parameters are required for the cross-polytope hash:
 
   - `num_rotations` is the number of pseudo-random rotations (see
   [[LSH Families]]
-  for details). For sufficiently dense data, we recommend a value of 2.
+  for details). For sufficiently dense data, we recommend a value of 1.
   For sparse data, we recommend a value of 2.
 
 Optional parameters for all hash functions:
   - `seed` is the randomness seed which is used in the hash functions.
 
 Optional parameters specific to the cross-polytope hash:
-  - `feature_hashing_dimension` is the intermediate dimension (that must be a power of two):
-  we first perform feature hashing to it,
-  and then invoke the vanilla cross-polytope hash; the smaller `feature_hashing_dimension` is, the faster
-  hash becomes, but the quality becomes worse as well; don't set it for medium-dimensional data,
-  and set it to 512, 1024 or 2048 for high-dimensional sparse data (such as bag of words etc)
+  - `feature_hashing_dimension` is the intermediate feature hashing dimension in the sparse version
+  of the cross-polytope hash. The value of `feature_hashing_dimension` must be a power of two.
+  In a nutshell, the meaning of this parameter is as follows:
+  We first perform feature hashing to reduce the dimension of the sparse vector to `feature_hashing_dimension` and then
+  apply the dense cross-polytope hash.
+  Smaller values of `feature_hashing_dimension` lead to a faster hash computation, but the quality of the hash function also decreases. For many high-dimensional (at least 1024) and sparse data sets, a feature hashing dimension of 512, 1024 or 2048 works well.
 
 ### Using the LSH Table
 
