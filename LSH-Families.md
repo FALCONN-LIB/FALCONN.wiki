@@ -50,7 +50,7 @@ primitive here is the
 random rotations, we might need _more than one_ pseudo-random rotation to get
 enough randomness. But the overall approach still brings the evaluation time down to O(d log d).
 
-For extremely high-dimensional sparse data (e.g., a bag of words tf/idf dataset), we
+For very high-dimensional sparse data (e.g., a bag of words tf/idf dataset), we
 apply feature hashing to reduce the high-dimensional vectors to an intermediate dimension d'.
 We then apply cross-polytope LSH in this smaller dimension d', which significantly speeds-up the hash computation.
 A smaller d' leads to faster hash computation, but also decreases the quality of the hash.
