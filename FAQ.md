@@ -48,4 +48,4 @@ We'd be happy to help!
 
 **Q:** How long does it take to set up a FALCONN data structure?
 
-**A:** Usually, building the data structure is very fast and almost always it's way faster than what it takes for other similarity search software. Eventually, we plan to publish more detailed benchmarks, but let's just say that for several million points in several hundred dimensions the set-up time is around several minutes.
+**A:** Usually, building the data structure is very quick and almost always it's way faster than what it takes for other similarity search software. Eventually, we plan to publish more detailed benchmarks, but let's just say that for several million points in several hundred dimensions the set-up time typically takes around several minutes.
