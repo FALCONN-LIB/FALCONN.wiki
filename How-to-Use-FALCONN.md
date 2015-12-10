@@ -79,7 +79,7 @@ Optional parameters specific to the cross-polytope hash:
 ### Using the LSH Table
 
 #### Setting the number of probes
-After setting up an LSH table, the next important step is setting the number of probes per query (see [[LSH Primer]] for the discussion). This can be done using the member function `set_num_probes`. By default, we query one bucket
+After setting up an LSH table, the next important step is setting the number of probes per query (see our [[LSH Primer]] for a discussion). This can be done using the member function `set_num_probes`. By default, we query one bucket
 per hash table. This conservative choice corresponds to "vanilla" (i.e., non-multiprobe) LSH and is often suboptimal.
 So it is important to set the number of probes corresponding to the desired query accuracy.
 
