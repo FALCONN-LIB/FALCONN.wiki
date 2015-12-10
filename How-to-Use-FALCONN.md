@@ -1,33 +1,33 @@
 # How to Use FALCONN
 
-The complement of the below document is the [Doxygen](http://www.stack.nl/~dimitri/doxygen/)-generated [documentation](http://falconn-lib.org/docs/namespacefalconn.html).
+This is a guide to using FALCONN.
+As a complement of this introduction, we also have a [Doxygen](http://www.stack.nl/~dimitri/doxygen/)-generated [API reference](http://falconn-lib.org/docs/namespacefalconn.html).
 
 As of now, FALCONN supports static datasets. We plan to add the support for dynamic datasets shortly. Also, beware that as of now, FALCONN is not thread-safe. We are planning to release a multi-threaded version next.
 
 ## The Main Class
 
-To use FALCONN, include the main header file `falconn/lsh_nn_table.h` and use the namespace `falconn`
-provided there.
+To use FALCONN, include the main header file `falconn/lsh_nn_table.h`.
+All classes provided by FALCONN are in the namespace `falconn`.
 The main wrapper class encapsulating an LSH data structure is `LSHNearestNeighborTable`.
-It should be constructed using the function `construct_table`.
+Instances of this class should be created with the function `construct_table`.
 
 ### Constructing a Table
 
-The function `construct_table` has one _required_ template parameter `PointType`, which is a type that
-stores a single point. It can be equal to one of the following:
+The function `construct_table` has one _required_ template parameter `PointType`, which is the type of an individual point to be handled by the data structure. PointType can be one of the following options:
 - `DenseVector<float>`
 - `DenseVector<double>`
 - `SparseVector<float>`
 - `SparseVector<double>`
 
-`DenseVector` is simply a typedef for the dynamically-sized vector class defined by Eigen's, which offers convenient vector operations  (see [Eigen's documention](http://eigen.tuxfamily.org/dox/group__QuickRefPage.html) for a brief introduction). At the same time, `SparseVector` is a typedef for a `std::vector` of pairs, where the first component is the index of a coordinate, and the second component is the value **(elements must be sorted by the first component)**.
+`DenseVector` is simply a typedef for the dynamically-sized vector class defined by the Eigen library, which offers convenient vector operations  (see [Eigen's documention](http://eigen.tuxfamily.org/dox/group__QuickRefPage.html) for a brief introduction).  `SparseVector` is a typedef for a `std::vector` of pairs, where the first component is the index of a coordinate, and the second component is the value **(elements must be sorted by the first component)**.
 
 The function `construct_table` has two parameters:
 
-- A dataset `points` whose type is `std::vector<PointType>`
-- LSH construction parameters `params`, who type is `LSHConstructionParameters`.
+- A dataset `points`, whose type is `std::vector<PointType>`.
+- The LSH table parameters `params`, whose type is `LSHConstructionParameters`.
 
-The function `construct_table` returns a `unique_ptr` to the actual LSH table.
+The function `construct_table` returns a [`unique_ptr`](http://en.cppreference.com/w/cpp/memory/unique_ptr) to the actual LSH table object.
 
 ### Construction Parameters
 
