@@ -89,12 +89,12 @@ In contrast to the other LSH parameters such as k and l, the number of probes ca
 constructed. Changing the number of probes involves little to no overhead.
 
 #### Making queries
-Finally, we are ready to answer queries. On a very high level, LSH table answers queries as follows.
-First, it retrieves a list of candidate data points using the multiprobe LSH procedure, then it scans
-this list and chooses the best points according to the distance.
+Finally, we are ready to answer queries. On a very high level, an LSH table answers queries in two steps.
+First, the table retrieves a list of candidate data points using the multiprobe LSH procedure.
+Second, it scans this candidate list and chooses the best points according to the desired distance metric.
 
 FALCONN provides low-level routines for generating the list candidates, as well as more high-level
-functions that filter this list.
+functions that filter this list according to the specified distance metric.
 
 - High-level methods:
   - `find_closest` returns the closest data point among the candidates generated
