@@ -18,7 +18,7 @@ We'd be happy to help!
 
 **Q:** FALCONN provides LSH for cosine similarity. How can it be used for the general Euclidean distance?
 
-**A:** LSH for cosine similarity is good enough if your dataset is "nice". What it means formally is that there is a decent correlation between an angle between two vectors and the corresponding Euclidean distance. In this case, you can partition the dataset using LSH for cosine similarity, and then use the genuine Euclidean distance to find the k-nearest neighbors among the candidates. In the beginning, it is good to _center_ your dataset so that the mean is the origin. It often makes the dataset more isotropic and easier to partition. FALCONN can do this preprocessing for you automatically if desired.
+**A:** LSH for cosine similarity is good enough if your dataset is "nice". What it means formally is that there is a decent correlation between an angle between two vectors and the corresponding Euclidean distance. In this case, you can partition the dataset using LSH for cosine similarity, and then use the genuine Euclidean distance to find the k-nearest neighbors among the candidates. In the beginning, it is good to _center_ your dataset so that the mean is the origin. It often makes the dataset more isotropic and easier to partition.
 
 ---
 
