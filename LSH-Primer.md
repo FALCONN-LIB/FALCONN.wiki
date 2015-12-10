@@ -100,4 +100,4 @@ Usually, this means that we can find the optimal parameter setting fairly quickl
 
 ## Bibliography
 
-See [[Bibliography]] for a list of papers about LSH that are relevant to FALCONN.
+See our [[bibliography]] for a list of papers about LSH that are relevant to FALCONN.
