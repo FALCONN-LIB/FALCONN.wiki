@@ -76,17 +76,17 @@ However, it turns out that we need the number of tables L to be pretty large in 
 to get good query times in many practical scenarios: often, we need L somewhere
 between 100 and 1000. This makes the space consumption prohibitive if we are working with large data sets.
 Luckily, there is a way to reduce the number of tables significantly. The idea is to query more than
-one bucket in each table. For a parameter T, for each of the L tables, we try T
-buckets that are _most likely_ to contain the nearest neighbor. So by
-increasing T, we have a higher probability of finding the nearest neighbor in a given table, which allows us to
-decrease L.
+one bucket in each table. Instead of querying only a single bucket per table (L buckets in total),
+we now query T > L buckets in total across all tables, where T is a user-specified parameter.
+A multiprobe scheme chooses these T buckets so that they are (approximately) the *most likely buckets* to contain the
+nearest neighbor. So by increasing T, we have a higher probability of finding the nearest neighbor in one of the tables, which allows us to decrease L.
 
 ## Choosing parameters
 
 All in all, we have three parameters:
 - K, the number of hash functions (space partitions) per hash table.
 - L, the number of hash tables (each of which has K hash functions).
-- T, the number of probes per hash table.
+- T, the number of probes (total number of buckets probed across all hash tables).
 
 Usually, it is a good idea to choose L first based on the available memory.
 Then, we have a trade-off between K and T: the larger K is, the more probes we need to achieve a
