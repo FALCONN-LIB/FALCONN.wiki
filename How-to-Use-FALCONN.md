@@ -81,7 +81,7 @@ Optional parameters specific to the cross-polytope hash:
 #### Setting the number of probes
 After setting up an LSH table, the next important step is setting the number of probes per query (see our [[LSH Primer]] for a discussion). This can be done using the member function `set_num_probes`. By default, we query one bucket
 per hash table. This conservative choice corresponds to "vanilla" (i.e., non-multiprobe) LSH and is often suboptimal.
-So it is important to set the number of probes corresponding to the desired query accuracy.
+Setting the right number of probes for the desired query accuracy is crucial to get good performance with FALCONN.
 
 Note that `set_num_probes` sets the number of probes we make for _all_ hash tables together. The [GloVe example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide shows how to set the number of probes automatically.
 
