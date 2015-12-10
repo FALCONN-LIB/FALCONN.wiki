@@ -97,3 +97,9 @@ accuracy on a set of sample queries.
 Varying the parameter T does not require rebuilding the hash table (as opposed to K and L).
 Moreover, we can search over T using a binary search.
 Usually, this means that we can find the optimal parameter setting fairly quickly.
+
+## Bibliography
+
+Here we provide a list of papers about LSH _that are relevant to FALCONN_.
+
+- P. Indyk, R. Motwani, "Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality", STOC 1998
