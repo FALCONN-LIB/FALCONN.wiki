@@ -28,7 +28,7 @@ For two points with angle &alpha; between then, the probability of collision is
 exactly equal to 1 - &alpha;/&pi;.
 
 ## Cross-polytope LSH
-First, we quickly review the what a d-dimensional cross-polytope is.
+First, we quickly review the what a d-dimensional [cross-polytope](https://en.wikipedia.org/wiki/Cross-polytope) is.
 Let e<sub>1</sub>, ..., e<sub>2d</sub> be the set of signed standard basis vectors, i.e., each e<sub>i</sub>
 has exactly one nonzero coordinate that is either +1 or -1.
 The d-dimensional cross-polytope is the convex hull of these signed standard basis vectors.
@@ -40,7 +40,7 @@ We start with sampling a random rotation S. Then, for a point v, we
 set its hash to the plus-minus standard basis vector that is the closest to Sv.
 That is, we partition the sphere into 2d buckets. Another way of saying the same
 is: we inscribe a randomly rotated
-[cross-polytope](https://en.wikipedia.org/wiki/Cross-polytope) into the sphere,
+cross-polytope into the sphere,
 and then partition the sphere according to the Voronoi cells of the vertices
 of the cross-polytope.
 
