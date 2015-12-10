@@ -12,7 +12,7 @@ We'd be happy to help!
 ---
 **Q:** I read that LSH requires a lot of memory and is thus impractical. Is that true?
 
-**A:** Yes and no. As defined originally, "vanilla" LSH can indeed sometimes require a lot of memory, and for large datasets this can become a problem. However, researchers [have come up](http://www.cs.princeton.edu/cass/papers/mplsh_vldb07.pdf) with _multiprobe LSH_, which is a simple and efficient way to reduce the space used by LSH-based data structures. FALCONN supports multiprobe LSH and works very well in the regime where the entire LSH data structure is about as large or even smaller than the dataset itself. For instance, if you have data set of size 4GB and your machine has 8GB of RAM, FALCONN should not run into memory issues.
+**A:** Yes and no. As defined originally, "vanilla" LSH can indeed sometimes require a lot of memory, and for large datasets this can become a problem. However, researchers [have come up](http://www.cs.princeton.edu/cass/papers/mplsh_vldb07.pdf) with _multiprobe LSH_, which is a simple and efficient way to reduce the space used by LSH-based data structures. FALCONN supports multiprobe LSH and works very well in the regime where the entire LSH data structure is about as large or even smaller than the dataset itself. For instance, if you have a data set of size 4GB and your machine has 8GB of RAM, FALCONN should not run into memory issues.
 
 ---
 
