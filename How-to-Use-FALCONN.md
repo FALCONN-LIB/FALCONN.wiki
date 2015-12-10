@@ -106,4 +106,4 @@ functions that filter this list according to the specified distance metric.
   - `get_candidates_with_duplicates` returns all candidates from the tables with possible duplicates. This is
   the lowest level query method.
   - `get_unique_candidates` also returns all candidates as above, but eliminates duplicates from the returned candidate list.
-  - `get_unique_sorted_candidates`: the same as above, but the candidates are sorted according to their index / key (not their distance!).
+  - `get_unique_sorted_candidates`: the same as above, but the candidates are sorted according to their index / key (not their distance!). This can be helpful for memory locality when making a pass over all candidates.
