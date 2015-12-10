@@ -35,27 +35,25 @@ The d-dimensional cross-polytope is the convex hull of these signed standard bas
 So in 2 dimensions, the cross-polytope is a rotated square; and in 3 dimensions, the cross-polytope is the octahedron.
 The cross-polytope is also known as the l<sub>1</sub>-unit ball, i.e., all points on the surface of the cross-polytope have l<sub>1</sub>-norm 1).
 
-First, we describe a simplified version of cross-polytope LSH, which is easier to describe but slow to compute.
-We start with sampling a random rotation S. Then, for a point v, we
-set its hash to the plus-minus standard basis vector that is the closest to Sv.
-That is, we partition the sphere into 2d buckets. Another way of saying the same
-is: we inscribe a randomly rotated
-cross-polytope into the sphere,
-and then partition the sphere according to the Voronoi cells of the vertices
-of the cross-polytope.
+We now describe a simplified version of cross-polytope LSH, which has fewer ingredients but is slow to compute.
+To construct a cross-polytope hash function, we sample a random rotation S.
+In order to hash a point v, we first apply the rotation S to v and then find the
+vertex of the cross-polytope that is closest to Sv. So a cross-polytope hash function
+partitions the unit sphere according to the Voronoi cells of the vertices of
+a randomly-rotated cross-polytope.
 
-The reason why the above simple version is impractical is that truly random
-rotations are expensive: computing Sv given v takes time O(d<sup>2</sup>). To
-deal with this issue, we use _pseudo-random_ rotations instead. The underlying
+The above simplified version is slow because a truly random
+rotation is expensive to apply: computing Sv given v takes time O(d<sup>2</sup>). To
+overcome this issue, we use _pseudo-random_ rotations instead. The underlying
 primitive here is the
-[Fast Hadamard Transform](https://github.com/FALCONN-LIB/FFHT). Unlike truly
+[Fast Hadamard Transform](https://en.wikipedia.org/wiki/Fast_Walsh%E2%80%93Hadamard_transform). Unlike truly
 random rotations, we might need _more than one_ pseudo-random rotation to get
-enough randomness. This brings the evaluation time down to O(d log d).
+enough randomness. But the overall approach still brings the evaluation time down to O(d log d).
 
-For extremely high-dimensional sparse data (think bag of words), we
-apply feature hashing to some intermediate dimension d', and then apply the
-cross-polytope LSH, which speeds-up the hash computation. The smaller d' is,
-the faster hashing becomes, but at a cost of worsening the quality.
+For extremely high-dimensional sparse data (e.g., a bag of words tf/idf dataset), we
+apply feature hashing to reduce the high-dimensional vectors to an intermediate dimension d'.
+We then apply cross-polytope LSH in this smaller dimension d', which significantly speeds-up the hash computation.
+A smaller d' leads to faster hash computation, but also decreases the quality of the hash.
 
 Finally, instead of inscribing a fully-dimensional cross-polytope we can
 inscribe a d'-dimensional cross-polytope with 2d' vertices. This allows for
