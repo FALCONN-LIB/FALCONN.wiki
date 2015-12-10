@@ -1,8 +1,11 @@
 # Hyperplane and Cross-polytope
 
-Currently, FALCONN supports two LSH families for Cosine similarity:
-Hyperplane and Cross-polytope. In general, Cross-polytope LSH is better, but
-Hyperplane is simpler to tune, since it has fewer parameters.
+Currently, FALCONN supports two LSH families:
+hyperplane LSH and cross-polytope LSH. In general,
+hyperplane LSH is simpler to tune (since it has fewer parameters) and preprocessing the dataset
+when setting up the table is somewhat faster.
+On the other hand, cross-polytope LSH offers better query times and can be 4 - 10x faster than hyperplane LSH
+on medium to large data sets. 
 
 Let us point out that, in practice, both Hyperplane and Cross-polytope LSH can
 be useful to handle the Euclidean distance in the whole R<sup>d</sup>, despite
