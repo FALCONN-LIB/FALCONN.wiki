@@ -47,18 +47,23 @@ If the meaning of some parameters is not clear, see our [[LSH Primer]].
   - `l` is the number of hash table.
 
 The following parameters are required for the cross-polytope hash:
-  - `last_cp_dimension` is the dimension of the last of the `k` cross-polytopes. This field
-  is there to enable better granularity. `last_cp_dimension` must be between `1` and the smallest
-  power of two that is not less than `dimension`. To simplify the tuning of `k` and
+  - `last_cp_dimension` is the dimension of the last of the `k` cross-polytopes. This parameter
+  allows more granular control over the effective number of bits in the cross-polytope hash. 
+  The parameter `last_cp_dimension` must be between `1` and the smallest
+  power of two that is not less than `dimension`.
+
+  To simplify setting the parameters `k` and
   `last_cp_dimension` for the cross-polytope hash, we provide a helper function
-  `compute_number_of_hash_functions` that does the following. It takes `number_of_hash_bits`
-  and the partially set construction parameters (in particular, `dimension` and `lsh_family` must be set),
-  the function sets `k` and `last_cp_dimension` automatically such that the number of buckets
-  is equal to 2<sup>`number_hash_bits`</sup>; we recommend using this subroutine (for more details, see the [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide).
+  `compute_number_of_hash_functions` with the following interface: it takes a parameter `number_of_hash_bits`
+  and the partially set construction parameters (in particular, the fields `dimension` and `lsh_family` must be set).
+  The function then sets the fields `k` and `last_cp_dimension` automatically such that the number of buckets
+  is equal to 2<sup>`number_of_hash_bits`</sup> (i.e., the number of effective bits in the hash is `number_of_hash_bits`).
+   We recommend using this subroutine (for more details, see the [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide).
 
   - `num_rotations` is the number of pseudo-random rotations (see
   [[LSH Families]]
-  for details); for dense enough data, set it to 1, for sparse data set it to 2
+  for details). For sufficiently dense data, we recommend a value of 2.
+  For sparse data, we recommend a value of 2.
 
 Optional parameters for all hash functions:
   - `seed` is the randomness seed which is used in the hash functions.
