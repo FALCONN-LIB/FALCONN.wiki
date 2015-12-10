@@ -12,7 +12,7 @@ All classes provided by FALCONN are in the namespace `falconn`.
 The main wrapper class encapsulating an LSH data structure is `LSHNearestNeighborTable`.
 Instances of this class should be created with the function `construct_table`.
 
-### Constructing a Table
+### Constructing an LSH Table
 
 The function `construct_table` has one _required_ template parameter `PointType`, which is the type of an individual point to be handled by the data structure. PointType can be one of the following options:
 - `DenseVector<float>`
@@ -31,19 +31,22 @@ The function `construct_table` returns a [`unique_ptr`](http://en.cppreference.c
 
 ### Construction Parameters
 
-A structure `LSHConstructionParameters` has quite a few fields. Some of them are necessary only for the
-cross-polytope hash family. A good start would be to use the function `tune_parameters` that sets parameters reasonably well, and then tweak the parameters it provides.
+The struct `LSHConstructionParameters` has several fields.
+Some of the fields must be set in every case, while other fields are only necessary for certain hash families.
+A good starting point is to use the function `tune_parameters` that sets all parameters to reasonable default values, and then to fine-tune the returned LSH parameters if necessary.
 
-- Parameters that are *always* required:
-  - `dimension` is the dimension of the dataset
-  - `lsh_family` can either be `LSHFamily::Hyperplane` or `LSHFamily::Crosspolytope`
+The following parameters are *always* required.
+If the meaning of some parameters is not clear, see our [[LSH Primer]].
+  - `dimension` is the dimension of the dataset.
+  - `lsh_family` can either be `LSHFamily::Hyperplane` or `LSHFamily::Crosspolytope`.
   - `distance_function` is the distance function used for selecting the near neighbors among
-  the filtered points, currently it can be either `DistanceFunction::NegativeInnerProduct`,
-  which is equal to the negated dot product, or `DistanceFunction::EuclideanSquared`,
-  which is the squared Euclidean distance
-  - `k` is the number of hash functions per hash table (see [[LSH Primer]] on how to choose it)
-  - `l` is the number of hash table (see [[LSH Primer]] on how to choose it)
-- (Required) parameters specific to the cross-polytope hash:
+  the filtered points. Currently it can be either `DistanceFunction::NegativeInnerProduct`,
+  which corresponds to the negated dot product, or `DistanceFunction::EuclideanSquared`,
+  which corresponds to the squared Euclidean distance.
+  - `k` is the number of hash functions per hash table.
+  - `l` is the number of hash table.
+
+The following parameters are required for the cross-polytope hash:
   - `last_cp_dimension` is the dimension of the last of the `k` cross-polytopes. This field
   is there to enable better granularity. `last_cp_dimension` must be between `1` and the smallest
   power of two that is not less than `dimension`. To simplify the tuning of `k` and
@@ -56,18 +59,20 @@ cross-polytope hash family. A good start would be to use the function `tune_para
   - `num_rotations` is the number of pseudo-random rotations (see
   [[LSH Families]]
   for details); for dense enough data, set it to 1, for sparse data set it to 2
-- (Optional) parameters:
-  - `seed` is the randomness seed
-- (Optional) parameters specific to the cross-polytope hash:
+
+Optional parameters for all hash functions:
+  - `seed` is the randomness seed which is used in the hash functions.
+
+Optional parameters specific to the cross-polytope hash:
   - `feature_hashing_dimension` is the intermediate dimension (that must be a power of two):
   we first perform feature hashing to it,
   and then invoke the vanilla cross-polytope hash; the smaller `feature_hashing_dimension` is, the faster
   hash becomes, but the quality becomes worse as well; don't set it for medium-dimensional data,
   and set it to 512, 1024 or 2048 for high-dimensional sparse data (such as bag of words etc)
 
-### Using the Table
+### Using the LSH Table
 
-The first important thing to do after setting up a table is to set the number of probes
+The first important thing to do after setting up an LSH table is to set the number of probes
 which one makes during the query (see [[LSH Primer]] for the discussion). This
 can be done using a member function `set_num_probes`. By default, we query one bucket
 per hash table, which is often suboptimal. Note that `set_num_probes` sets the number
