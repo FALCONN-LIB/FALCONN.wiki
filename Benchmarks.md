@@ -7,6 +7,7 @@
 * Precision: 0.9 for 1-NN
 
 ## Results
+* naive linear scan (perfect precision), query time 585 ms
 * vectorized linear scan (perfect precision), query time 194 ms
 * FALCONN (CP), 10 tables, preprocessing time 70.7 s, query time 29.7 ms
 * FALCONN (CP), 70 tables, preprocessing time 495 s, query time 18.0 ms
