@@ -74,7 +74,7 @@ Optional parameters specific to the cross-polytope hash:
   In a nutshell, the meaning of this parameter is as follows:
   We first perform feature hashing to reduce the dimension of the sparse vector to `feature_hashing_dimension` and then
   apply the dense cross-polytope hash in this lower-dimensional space.
-  Smaller values of `feature_hashing_dimension` lead to a faster hash computation, but the quality of the hash function also decreases. For many high-dimensional and sparse data sets (such as bag of words, etc.), a feature hashing dimension of 512, 1024 or 2048 works well.
+  Smaller values of `feature_hashing_dimension` lead to a faster hash computation, but the quality of the hash function also decreases. For many high-dimensional and sparse data sets (such as bag of words, etc.), a feature hashing dimension of 512, 1024, or 2048 works well.
 
 ### Using the LSH Table
 
