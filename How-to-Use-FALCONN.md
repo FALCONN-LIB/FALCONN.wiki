@@ -101,10 +101,9 @@ functions that filter this list according to the specified distance metric.
   by the LSH look-up
   - `find_k_nearest_neighbors` returns the k closest data points among the candidates generated
   by the LSH look-up
-  - `find_near_neighbors` returns all the candidates within a given distance threshold
+  - `find_near_neighbors` returns all the candidates within a given distance threshold.
 - Low-level methods:
-  - `get_candidates_with_duplicates` returns all the candidates with possible duplicates; this is
-  the fastest and the _lowest level_ method
-  - `get_unique_candidates` the same as above, but now the duplicates are eliminated
-  - `get_unique_sorted_candidates`: the same as above, but the candidates are sorted according
-  to the key
+  - `get_candidates_with_duplicates` returns all candidates from the tables with possible duplicates. This is
+  the lowest level query method.
+  - `get_unique_candidates` also returns all candidates as above, but eliminates duplicates from the returned candidate list.
+  - `get_unique_sorted_candidates`: the same as above, but the candidates are sorted according to their index / key (not their distance!).
