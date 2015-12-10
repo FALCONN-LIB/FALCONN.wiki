@@ -103,3 +103,4 @@ Usually, this means that we can find the optimal parameter setting fairly quickl
 Here we provide a list of papers about LSH _that are relevant to FALCONN_.
 
 - P. Indyk, R. Motwani, "Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality", STOC 1998 (see also the [journal version](http://theoryofcomputing.org/articles/v008a014/) joint with S. Har-Peled)
+- M. Charikar, "Similarity Estimation Techniques from Rounding Algorithms", STOC 2002
