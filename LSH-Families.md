@@ -55,7 +55,7 @@ apply feature hashing to reduce the high-dimensional vectors to an intermediate 
 We then apply cross-polytope LSH in this smaller dimension d', which significantly speeds-up the hash computation.
 A smaller d' leads to faster hash computation, but also decreases the quality of the hash.
 
-Finally, instead of inscribing a fully-dimensional cross-polytope we can
-inscribe a d'-dimensional cross-polytope with 2d' vertices. This allows for
-better granularity. For instance, when d' = 1, this simply becomes the
-Hyperplane LSH family.
+Finally, instead of using multiple fully-dimensional cross-polytope, we can
+also use a lower-dimensional cross-polytopes with fewer vertices. This allows for
+better granularity. For instance, in the one-dimensional case, the cross-polytope hash simply becomes the
+hyperplane LSH family.
