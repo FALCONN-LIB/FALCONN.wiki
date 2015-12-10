@@ -78,13 +78,17 @@ Optional parameters specific to the cross-polytope hash:
 
 ### Using the LSH Table
 
-The first important thing to do after setting up an LSH table is to set the number of probes
-which one makes during the query (see [[LSH Primer]] for the discussion). This
-can be done using a member function `set_num_probes`. By default, we query one bucket
-per hash table, which is often suboptimal. Note that `set_num_probes` sets the number
-of probes we make for _all_ the hash tables together. The [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide shows how to set the number of probes automatically.
+#### Setting the number of probes
+After setting up an LSH table, the next important step is setting the number of probes per query (see [[LSH Primer]] for the discussion). This can be done using the member function `set_num_probes`. By default, we query one bucket
+per hash table. This conservative choice corresponds to "vanilla" (i.e., non-multiprobe) LSH and is often suboptimal.
+So it is important to set the number of probes corresponding to the desired query accuracy.
 
+Note that `set_num_probes` sets the number of probes we make for _all_ hash tables together. The [GloVe example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide shows how to set the number of probes automatically.
 
+In contrast to the other LSH parameters such as k and l, the number of probes can be changed after the table has been
+constructed. Changing the number of probes involves little to no overhead.
+
+#### Making queries
 Finally, we are ready to answer queries. On a very high level, LSH table answers queries as follows.
 First, it retrieves a list of candidate data points using the multiprobe LSH procedure, then it scans
 this list and chooses the best points according to the distance.
