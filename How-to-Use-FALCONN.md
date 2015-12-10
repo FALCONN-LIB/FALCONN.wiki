@@ -35,7 +35,7 @@ The struct `LSHConstructionParameters` has several fields.
 Some of the fields must be set in every case, while other fields are only necessary for certain hash families.
 A good starting point is to use the function `tune_parameters` that sets all parameters to reasonable default values, and then to fine-tune the returned LSH parameters if necessary.
 
-The following parameters are *always* required.
+The following five parameters are *always* required.
 If the meaning of some parameters is not clear, see our [[LSH Primer]].
   - `dimension` is the dimension of the dataset.
   - `lsh_family` can either be `LSHFamily::Hyperplane` or `LSHFamily::Crosspolytope`.
