@@ -1,6 +1,6 @@
 # Bibliography
 
-Here we provide a list of papers that FALCONN builds on.
+The following is a list of papers that FALCONN builds on.
 
 ## Papers About LSH
 
