@@ -97,7 +97,7 @@ FALCONN provides low-level routines for generating the list candidates, as well 
 functions that filter this list according to the specified distance metric.
 
 - High-level methods:
-  - `find_closest` returns the closest data point among the candidates generated
+  - `find_nearest_neighbor` returns the closest data point among the candidates generated
   by the LSH look-up
   - `find_k_nearest_neighbors` returns the k closest data points among the candidates generated
   by the LSH look-up
