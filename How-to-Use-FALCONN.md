@@ -85,7 +85,7 @@ Setting the right number of probes for the desired query accuracy is crucial to 
 
 Note that `set_num_probes` sets the number of probes we make for _all_ hash tables together. Our [GloVe example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) shows how to set the number of probes automatically.
 
-In contrast to the other LSH parameters such as k and l, the number of probes can be changed after the table has been
+In contrast to the other LSH parameters such as `k` and `l`, the number of probes can be changed after the table has been
 constructed. Changing the number of probes involves little to no overhead.
 
 #### Making queries
@@ -93,7 +93,7 @@ Finally, we are ready to answer queries. On a very high level, an LSH table answ
 First, the table retrieves a list of candidate data points using the multiprobe LSH procedure.
 Second, it scans this candidate list and chooses the best points according to the desired distance metric.
 
-FALCONN provides low-level routines for generating the list candidates, as well as more high-level
+FALCONN provides low-level routines for generating the list of candidates, as well as more high-level
 functions that filter this list according to the specified distance metric.
 
 - High-level methods:
