@@ -40,7 +40,7 @@ If you have trouble getting FALCONN to work well on your data, feel free to send
 
 **Q:** How should I set the parameters?
 
-**A:** See the corresponding section in the [[LSH Primer]] to understand the different parameters. We also provide a function `set_up_parameters` that uses reasonable default values for sufficiently "nice" datasets (see [[How to use FALCONN]] for details).
+**A:** See the corresponding section in the [[LSH Primer]] to understand the different parameters. We also provide a function `get_default_parameters` that uses reasonable default values for sufficiently "nice" datasets (see [[How to use FALCONN]] for details).
 
 ---
 
