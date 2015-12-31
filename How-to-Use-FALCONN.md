@@ -44,7 +44,7 @@ If the meaning of some parameters is not clear, see our [[LSH Primer]].
   which corresponds to the negated dot product, or `DistanceFunction::EuclideanSquared`,
   which corresponds to the squared Euclidean distance.
   - `k` is the number of hash functions per hash table.
-  - `l` is the number of hash table.
+  - `l` is the number of hash tables.
 
 The following parameters are required for the cross-polytope hash:
   - `last_cp_dimension` is the dimension of the last of the `k` cross-polytopes. This parameter
