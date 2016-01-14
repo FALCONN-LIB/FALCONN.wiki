@@ -5,7 +5,7 @@ As a complement to this introduction, we also have a [Doxygen](http://www.stack.
 
 As of now, FALCONN supports static datasets. We plan to add support for dynamic datasets shortly. Also, please be aware that FALCONN is currently not thread-safe. We are planning to release a multi-threaded version next.
 
-We start with summarizing the C++ API.
+We start with summarizing the C++ API. For the Python API, see below.
 
 ## The Main Class
 
