@@ -1,7 +1,7 @@
 # How to Use FALCONN
 
 This is a guide to using FALCONN.
-As a complement to this introduction, we also have a [Doxygen](http://www.stack.nl/~dimitri/doxygen/)-generated [API reference](http://falconn-lib.org/docs/namespacefalconn.html).
+As a complement to this introduction, we also have a [Doxygen](http://www.stack.nl/~dimitri/doxygen/)-generated [API reference for C++](http://falconn-lib.org/docs/namespacefalconn.html) and [pdoc](https://github.com/BurntSushi/pdoc)-generated [API reference for Python](http://falconn-lib.org/pdoc/falconn/).
 
 As of now, FALCONN supports static datasets. We plan to add support for dynamic datasets shortly. Also, please be aware that FALCONN is currently not thread-safe. We are planning to release a multi-threaded version next.
 
