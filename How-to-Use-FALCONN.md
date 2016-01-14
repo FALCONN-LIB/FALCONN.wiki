@@ -5,6 +5,8 @@ As a complement to this introduction, we also have a [Doxygen](http://www.stack.
 
 As of now, FALCONN supports static datasets. We plan to add support for dynamic datasets shortly. Also, please be aware that FALCONN is currently not thread-safe. We are planning to release a multi-threaded version next.
 
+We start with summarizing the C++ API.
+
 ## The Main Class
 
 To use FALCONN, include the main header file `falconn/lsh_nn_table.h`.
@@ -107,3 +109,7 @@ functions that filter this list according to the specified distance metric.
   the lowest level query method.
   - `get_unique_candidates` also returns all candidates as above, but eliminates duplicates from the returned candidate list.
   - `get_unique_sorted_candidates`: the same as above, but the candidates are sorted according to their index / key (not their distance!). This can be helpful for memory locality when making a pass over all candidates.
+
+## Python API
+
+We provide a thin Python wrapper over the above C++ API, so most of the above discussion applies. For details, see [pdoc](https://github.com/BurntSushi/pdoc)-generated [documentation](http://falconn-lib.org/pdoc/falconn/). As of now, the Python wrapper supports only *dense* data. Datasets are given as two-dimensional [NumPy](http://www.numpy.org/) arrays, where rows are data points.
