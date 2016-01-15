@@ -29,3 +29,14 @@ Average query times (seconds):
   HP time: 1.916781e-03
   CP time: 5.030729e-04
 ```
+
+### Ludwig's mid-2015 Macbook Pro (2.8 GHz Core i7)
+
+#### Python 2
+
+```
+Average query times (seconds):
+  Linear scan time: 2.388043e-02
+  HP time: 1.598065e-03
+  CP time: 4.569931e-04
+```
