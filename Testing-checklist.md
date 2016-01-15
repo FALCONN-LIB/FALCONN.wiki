@@ -6,4 +6,4 @@
 * Run `python benchmark/random_benchmark.py` from the same folder, report the results
 * Run `py.test test/wrapper_test.py` from the same folder (for this step, py.test must be installed)
 * Do the above for _both_ Python 2 and Python 3 (ideally, using two fresh virtual environments)
-* Report if something fails and the results of the random benchmark
+* Report if something fails and the results of the random benchmark (for both Python 2 and Python 3)
