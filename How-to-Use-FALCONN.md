@@ -112,6 +112,6 @@ functions that filter this list according to the specified distance metric.
 
 ## Python API
 
-We provide a thin Python wrapper over the above C++ API, so most of the above discussion applies. For details, see [pdoc](https://github.com/BurntSushi/pdoc)-generated [documentation](http://falconn-lib.org/pdoc/falconn/). As of now, the Python wrapper supports only *dense* data. Datasets are given as two-dimensional [NumPy](http://www.numpy.org/) arrays, where rows are data points.
+We provide a thin Python wrapper around the C++ API described above, so most of the above discussion applies also to Python. For details, see our [pdoc](https://github.com/BurntSushi/pdoc)-generated [documentation](http://falconn-lib.org/pdoc/falconn/). As of now, the Python wrapper supports only *dense* data. Datasets are given as two-dimensional [NumPy](http://www.numpy.org/) arrays, where rows are data points.
 
-An important point is that the NumPy array that holds a dataset must stay valid while using the LSH data structure. Otherwise, the code might crash silently.
+An important point is that the NumPy array holding a dataset must stay valid while using the LSH data structure. Otherwise, the code might crash silently.
