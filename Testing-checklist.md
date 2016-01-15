@@ -40,3 +40,14 @@ Average query times (seconds):
   HP time: 1.598065e-03
   CP time: 4.569931e-04
 ```
+
+### Ilya's laptop with Cygwin
+
+#### Python 3
+
+```
+Average query times (seconds):
+  Linear scan time: 1.626506e-01
+  HP time: 2.073703e-03
+  CP time: 5.876972e-04
+```
