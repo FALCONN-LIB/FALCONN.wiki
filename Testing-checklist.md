@@ -9,3 +9,23 @@
 * Report if something fails and the results of the random benchmark (for both Python 2 and Python 3)
 
 ## Results
+
+### EC2 shared c4.2xlarge instance
+
+#### Python 2
+
+```
+Average query times (seconds):
+  Linear scan time: 9.036553e-02
+  HP time: 1.924269e-03
+  CP time: 5.111301e-04
+```
+
+#### Python 3
+  
+```
+Average query times (seconds):
+  Linear scan time: 9.222833e-02
+  HP time: 1.916781e-03
+  CP time: 5.030729e-04
+```
