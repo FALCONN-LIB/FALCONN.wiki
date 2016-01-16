@@ -1,6 +1,12 @@
 ## Installation and Compiler Setup
 
-You can get the FALCONN source code by cloning our git repository hosted on github:
+If you want to use a Python wrapper, your best be is to install FALCONN as follows:
+```
+pip install FALCONN
+```
+Then, check that everything works by running `import falconn` within Python's REPL.
+
+Otherwise, you can get the FALCONN source code by cloning our git repository hosted on github:
 
     git clone https://github.com/FALCONN-LIB/falconn.git
 
