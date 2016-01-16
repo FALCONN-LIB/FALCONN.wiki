@@ -1,6 +1,6 @@
 ## Installation and Compiler Setup
 
-If you want to use a Python wrapper, your best be is to install FALCONN as follows:
+If you want to use a Python wrapper, your best bet is to install FALCONN as follows:
 ```
 pip install FALCONN
 ```
