@@ -22,7 +22,7 @@ FALCONN has been tested with Eigen 3.2 and later.
 FALCONN assumes that the Eigen headers are accessible as `#include <Eigen/Dense>` etc.
 
 If you do not have installed Eigen, you can simply use the version we have included in the FALCONN repository. In order to do so, add `external/eigen` to your include patah (again, you can use the `-I` compiler switch for `gcc` and others).
-Currently we include the 3.3 alpha version of Eigen in the FALCONN repository because it utilizes AVX and hence has the same memory alignment as our AVX-accelerated code.
+Currently we include the 3.3-beta1 version of Eigen in the FALCONN repository because it utilizes AVX and hence has the same memory alignment as our AVX-accelerated code.
 
 ### Compilation advice
 
