@@ -45,6 +45,16 @@ If the meaning of some parameters is not clear, see our [[LSH Primer]].
   the filtered points. Currently it can be either `DistanceFunction::NegativeInnerProduct`,
   which corresponds to the negated dot product, or `DistanceFunction::EuclideanSquared`,
   which corresponds to the squared Euclidean distance.
+  - `storage_hash_table`: how the low-level hash tables are stored.
+     Can be equal to:
+     - `'flat_hash_table'`;
+     - `'bit_packed_flat_hash_table'`;
+     - `'stl_hash_table'`;
+     - `'linear_probing_hash_table'`.
+  - `num_setup_threads`: number of threads used to set up the hash table.
+    Zero indicates that FALCONN should use the maximum number of available
+    hardware threads (or `1` if this number cannot be determined).
+    The number of threads used is always at most the number of tables `l`.
   - `k` is the number of hash functions per hash table.
   - `l` is the number of hash tables.
 
