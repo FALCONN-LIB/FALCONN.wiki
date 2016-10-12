@@ -16,4 +16,4 @@ In order to make best use of FALCONN, it is helpful to know about [Locality-Sens
 
 ## Further documentation
 * We have collected a few [[FAQs|FAQ]].
-* We provide an [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) for how to use FALCONN in order to perform similarity search over the [GloVe](http://nlp.stanford.edu/projects/glove/) datasets. This example should be helpful in making sense of the parameters FALCONN uses.
+* We provide an [example](https://github.com/falconn-lib/falconn/tree/master/src/examples/glove) for how to use FALCONN in order to perform similarity search over the [GloVe](http://nlp.stanford.edu/projects/glove/) datasets. This example should be helpful in making sense of the parameters FALCONN uses.
