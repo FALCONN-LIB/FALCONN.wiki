@@ -91,7 +91,7 @@ After setting up an LSH table, the next important step is setting the number of 
 per hash table. This conservative choice corresponds to "vanilla" (i.e., non-multiprobe) LSH and is often suboptimal.
 Setting the right number of probes for the desired query accuracy is crucial to get good performance with FALCONN.
 
-Note that `set_num_probes` sets the number of probes we make for _all_ hash tables together. Our [GloVe example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) shows how to set the number of probes automatically.
+Note that `set_num_probes` sets the number of probes we make for _all_ hash tables together. Our [GloVe example](https://github.com/falconn-lib/falconn/tree/master/src/examples/glove) shows how to set the number of probes automatically.
 
 In contrast to the other LSH parameters such as `k` and `l`, the number of probes can be changed after the table has been
 constructed. Changing the number of probes involves little to no overhead.
