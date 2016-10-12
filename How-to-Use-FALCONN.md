@@ -66,7 +66,7 @@ The following parameters are required for the cross-polytope hash:
   and the partially set construction parameters (in particular, the fields `dimension` and `lsh_family` must be set).
   The function then sets the fields `k` and `last_cp_dimension` automatically such that the number of buckets
   is equal to 2<sup>`number_of_hash_bits`</sup> (i.e., the number of effective bits in the hash is `number_of_hash_bits`).
-   We recommend using this subroutine (for more details, see the [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide).
+   We recommend using this subroutine (for more details, see the [example](https://github.com/falconn-lib/falconn/tree/master/src/examples/glove) we provide).
 
   - `num_rotations` is the number of pseudo-random rotations (see
   [[LSH Families]]
