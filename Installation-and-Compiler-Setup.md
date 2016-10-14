@@ -33,4 +33,4 @@ For some versions of `clang` for OS X, this does not work as intended, so you mi
 
 If you want to maximize the performance of FALCONN, you should probably also add the `-O2` or `-O3` flag for `gcc` or `clang`.
 
-For more details concerning compiler flags, see the [example](https://github.com/falconn-lib/falconn/tree/master/examples/glove) we provide.
+For more details concerning compiler flags, see the [example](https://github.com/falconn-lib/falconn/tree/master/src/examples/glove) we provide.
