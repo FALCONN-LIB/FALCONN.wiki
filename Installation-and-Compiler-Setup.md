@@ -14,6 +14,8 @@ FALCONN is a header-only C++ library.
 In order to use FALCONN in your programs, you only need to add the folder `src/include` to your include path (e.g., via the `-I` switch for `gcc` / `g++` and `clang`).
 All FALCONN headers are in a subfolder `falconn` inside `src/include` so that FALCONN does not pollute your include path.
 
+If installing FALCONN via `pip` does not work, try to clone the repository, and type `make python_package_install`. This requires `NumPy` and `swig` of version *at least 3.0.8*.
+
 ### Dependencies
 
 FALCONN's only dependency is the [Eigen library](http://eigen.tuxfamily.org/index.php?title=Main_Page) for linear algebra.
