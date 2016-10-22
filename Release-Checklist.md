@@ -12,4 +12,4 @@
   * Run `make python_package_install` there (requires lots of time, since it swaps like crazy) and check that the new version of the package has been installed
   * Go to `~/website` and run `./build.sh` followed by `./deploy.sh`
 * Create a release on GitHub
-* Create a release on PyPi using [this link](http://peterdowns.com/posts/first-time-with-pypi.html)
+* Create a release on PyPi using [this link](http://peterdowns.com/posts/first-time-with-pypi.html) (make sure pypandoc is installed!)
