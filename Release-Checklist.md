@@ -6,4 +6,4 @@
 * Go to `src/python/benchmark` and run `python random_benchmark.py` to check that the Python running times are sane (for the linear scan performance, having NumPy being tied with a good BLAS implementation is crucial)
 * 
 * Create a release on GitHub
-* Create a release on PyPi using this link: http://peterdowns.com/posts/first-time-with-pypi.html
+* Create a release on PyPi using [this link](http://peterdowns.com/posts/first-time-with-pypi.html)
