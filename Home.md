@@ -2,6 +2,8 @@
 
 [FALCONN](http://falconn-lib.org) is a C++ library with a Python wrapper for similarity search over high-dimensional data. This page contains links to several documentation files.
 
+We currently support [GNU/Linux](https://stallman.org/) and OS X, but not Windows. In principle, one can run FALCONN under [Cygwin](https://www.cygwin.com/), but the performance will be sub-optimal (due to #30). MinGW is known not to work: see #62.
+
 ## How to use FALCONN
 If you are already familiar with LSH, you might just want to download FALCONN and get started.
 * First, here are our [[installation instructions|Installation-and-Compiler-Setup]].
